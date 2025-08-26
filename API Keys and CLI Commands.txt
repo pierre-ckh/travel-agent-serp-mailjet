@@ -1,0 +1,18 @@
+$env:SERPAPI_API_KEY = "77396fb033d55c2e76d011a6badae9d326fc99b7bc7c9eb8bebaa0947ea62cdb"
+$env:MAILJET_API_KEY = "5d6600134eb699d1fdc604523c1fdff2"
+$env:MAILJET_API_SECRET = "cb1cb797db998f8b3fe05d33b7a3d9db"
+$env:ALERT_RECIPIENTS = "cho.kwan.ho@gmail.com"
+$env:ALERT_SENDER_EMAIL = "pierre.ckh@gmail.com"
+$env:ALERT_SENDER_NAME = "AI Travel Agent with Serp and MailJet"
+
+
+# ensure gh is authenticated
+gh auth status
+
+git init
+git checkout -b main
+git add .
+git commit -m "Initial commit — remove inline secrets and add travel agent"
+
+# create remote GitHub repo and push
+gh repo create travel-agent-serp-mailjet --public --source=. --remote=origin --push
